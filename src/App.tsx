@@ -6,7 +6,7 @@ import { EditInfo } from '@/screens/EditInfo';
 import { DoctorPortal } from '@/screens/DoctorPortal';
 import { Toast, type ToastKind } from '@/components/Toast';
 import { InstallBanner } from '@/components/InstallBanner';
-import { supabase } from '@/lib/supabase';
+
 import type { MunqidhProfile } from '@/lib/munqidh';
 
 type Screen =
@@ -41,16 +41,19 @@ export default function App() {
   };
 
   const handleEditInfo = async (munqidhId: string) => {
-    const { data, error } = await supabase
-      .from('munqidh_profiles')
-      .select('*')
-      .eq('munqidh_id', munqidhId)
-      .maybeSingle();
-    if (error || !data) {
+    try {
+      const response = await fetch(`http://localhost:5000/api/profiles/${munqidhId}`);
+      if (!response.ok) throw new Error('Failed to fetch profile');
+      const data = await response.json();
+
+      if (!data) {
+        showError('Could not load your profile for editing.');
+        return;
+      }
+      setScreen({ name: 'edit', profile: data as MunqidhProfile });
+    } catch (error) {
       showError('Could not load your profile for editing.');
-      return;
     }
-    setScreen({ name: 'edit', profile: data as MunqidhProfile });
   };
 
   return (
