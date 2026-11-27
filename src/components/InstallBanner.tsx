@@ -9,7 +9,8 @@ interface BeforeInstallPromptEvent extends Event {
 function isStandalone(): boolean {
   return (
     window.matchMedia('(display-mode: standalone)').matches ||
-    ('standalone' in window.navigator && Boolean(window.navigator.standalone))
+    ('standalone' in window.navigator &&
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true)
   );
 }
 
@@ -38,7 +39,7 @@ export function InstallBanner() {
   if (isStandalone() || dismissed) return null;
 
   const show =
-    deferredPrompt != null || (isIos() && window.navigator.standalone !== true);
+    deferredPrompt != null || (isIos() && !isStandalone());
   if (!show) return null;
 
   const handleInstall = async () => {
