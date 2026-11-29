@@ -10,15 +10,11 @@ export function Landing({ onChoose }: LandingProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-offwhite" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <header className="px-6 pt-14 pb-8 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-teal shadow-card">
-          <svg viewBox="0 0 24 24" className="h-9 w-9 text-white" fill="none" aria-hidden>
-            <path
-              d="M12 21s-7-4.35-9.33-8.4C.9 9.5 2.15 5.9 5.4 5.1c1.9-.46 3.9.3 5.1 1.9l1.5 2 1.5-2c1.2-1.6 3.2-2.36 5.1-1.9 3.25.8 4.5 4.4 2.73 7.5C19 16.65 12 21 12 21z"
-              fill="currentColor"
-            />
-            <path d="M8 12h2l1.5-3 2 5L15 11h2" stroke="#E6F4F1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
+        <img
+          src="/icons/munqidh-icon.svg"
+          alt="Munqidh medical shield logo"
+          className="mx-auto h-20 w-20 rounded-3xl object-cover shadow-card"
+        />
         <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-ink">
           Munqidh
         </h1>
