@@ -1,12 +1,15 @@
 /* Munqidh service worker — app-shell caching for offline launch */
-const CACHE = 'munqidh-v2';
+const CACHE = 'munqidh-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/icons/munqidh-icon.svg',
+  '/icons/favicon-32.png',
+  '/icons/apple-touch-icon.png',
   '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icons/icon-512.png',
+  '/icons/icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
